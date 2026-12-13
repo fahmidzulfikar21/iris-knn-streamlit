@@ -12,8 +12,8 @@ st.set_page_config(page_title="Klasifikasi Bunga Iris (KNN)", page_icon="🌸", 
 @st.cache_resource
 def load_and_train_model(k_neighbors):
     df = pd.read_csv("Iris.csv")
-    X = df.drop(["class"], axis=1).values
-    y = df["class"].values
+    X = df.drop(["class"], axis=1).to_numpy(dtype=float)
+    y = df["class"].to_numpy(dtype=str)
 
     scaler = MinMaxScaler()
     X_scaled = scaler.fit_transform(X)
@@ -59,7 +59,7 @@ with st.form("iris_form"):
 
 # Proses Prediksi
 if submitted:
-    raw_data = np.array([[sepal_length, sepal_width, petal_length, petal_width]])
+    raw_data = np.array([[sepal_length, sepal_width, petal_length, petal_width]], dtype=float)
     scaled_data = scaler.transform(raw_data)
     
     prediction = model.predict(scaled_data)[0]
@@ -80,7 +80,7 @@ if submitted:
     st.write(f"**Detail {k_val} Tetangga Terdekat (Euclidean Distance):**")
     neighbors_df = pd.DataFrame({
         "Peringkat": [f"#{i+1}" for i in range(k_val)],
-        "Kelas": [y_train[idx] for idx in indices[0]],
-        "Jarak (Scaled)": [round(dist, 4) for dist in distances[0]]
+        "Kelas": [str(y_train[idx]) for idx in indices[0]],
+        "Jarak (Scaled)": [round(float(dist), 4) for dist in distances[0]]
     })
     st.dataframe(neighbors_df, hide_index=True, use_container_width=True)
