@@ -246,6 +246,8 @@ elif st.session_state.page == "knn":
         st.dataframe(df_iris.head(10), use_container_width=True)
         st.write("**Statistik Deskriptif:**")
         st.dataframe(df_iris.describe(), use_container_width=True)
+        st.write("**Distribusi Kelas:**")
+        st.bar_chart(df_iris["class"].value_counts())
 
 # ==========================================
 # HALAMAN 2: GAUSSIAN NAIVE BAYES (IRIS)
@@ -307,6 +309,8 @@ elif st.session_state.page == "nb":
 
     with tab3:
         st.dataframe(df_iris.head(10), use_container_width=True)
+        st.write("**Statistik Deskriptif:**")
+        st.dataframe(df_iris.describe(), use_container_width=True)
         st.write("**Distribusi Kelas:**")
         st.bar_chart(df_iris["class"].value_counts())
 
