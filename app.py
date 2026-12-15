@@ -203,7 +203,7 @@ elif st.session_state.page == "about":
 - **Algoritma Regresi:** Multiple Linear Regression untuk estimasi harga rumah.
 - **Dataset:**
   - *Iris Dataset* (`Iris.csv` — 150 sampel, rasio pembagian 80% data latih dan 20% data uji dengan `random_state=21`).
-  - *Dataset Harga Rumah* (`HargaRumah.xlsx` — 1.500 sampel, rasio pembagian 80% data latih dan 20% data uji dengan `random_state=42`).
+  - *Dataset Harga Rumah* (`HargaRumah.xlsx` — 1.500 sampel, rasio pembagian 80% data latih dan 20% data uji dengan `random_state=0`).
 - **Teknologi:** Python, Scikit-Learn, Pandas, NumPy, Matplotlib, dan Streamlit.
     """)
 
