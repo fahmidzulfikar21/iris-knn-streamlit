@@ -2,7 +2,6 @@ import streamlit as st
 import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
-import seaborn as sns
 
 from sklearn.model_selection import train_test_split
 from sklearn.neighbors import KNeighborsClassifier
@@ -18,12 +17,28 @@ from sklearn.metrics import (
 )
 
 # ==========================================
-# KONFIGURASI HALAMAN
+# KONFIGURASI HALAMAN (SIDEBAR DIHILANGKAN)
 # ==========================================
 st.set_page_config(
     page_title="Multi-Model Machine Learning App",
     page_icon="🤖",
     layout="wide",
+    initial_sidebar_state="collapsed",
+)
+
+# CSS untuk menyembunyikan tombol panah sidebar bawaan Streamlit sepenuhnya
+st.markdown(
+    """
+    <style>
+        [data-testid="collapsedControl"] {
+            display: none;
+        }
+        section[data-testid="stSidebar"] {
+            display: none;
+        }
+    </style>
+    """,
+    unsafe_allow_html=True,
 )
 
 # Inisialisasi state navigasi halaman
@@ -91,35 +106,21 @@ def train_lr():
 
 
 # ==========================================
-# SIDEBAR NAVIGASI
+# HEADER NAVIGASI ATAS (TOP NAVBAR)
 # ==========================================
-with st.sidebar:
-    st.title("🧭 Navigasi Modeling")
-    pilihan_sidebar = st.radio(
-        "Pilih Halaman:",
-        [
-            "Beranda",
-            "1. K-Nearest Neighbors (Iris)",
-            "2. Naive Bayes (Iris)",
-            "3. Linear Regression (Harga Rumah)",
-        ],
-        index=[
-            "Beranda",
-            "1. K-Nearest Neighbors (Iris)",
-            "2. Naive Bayes (Iris)",
-            "3. Linear Regression (Harga Rumah)",
-        ].index(st.session_state.menu),
-    )
-    if pilihan_sidebar != st.session_state.menu:
-        st.session_state.menu = pilihan_sidebar
+nav_cols = st.columns([5, 1.3, 1.3])
+with nav_cols[1]:
+    if st.button("🏠 Beranda", use_container_width=True):
+        pilih_menu("Beranda")
+        st.rerun()
+with nav_cols[2]:
+    if st.button("ℹ️ About Us", use_container_width=True):
+        pilih_menu("About Us")
         st.rerun()
 
-    st.divider()
-    st.caption("Dataset: `Iris.csv` & `HargaRumah.xlsx`")
-
 
 # ==========================================
-# HALAMAN 0: BERANDA (3 PILIHAN MENU UTAMA)
+# HALAMAN 0: BERANDA (3 PILIHAN MENU + ABOUT US)
 # ==========================================
 if st.session_state.menu == "Beranda":
     st.title("🤖 Portal Aplikasi Machine Learning")
@@ -139,7 +140,7 @@ if st.session_state.menu == "Beranda":
                 "Mengklasifikasikan spesies bunga Iris berdasarkan kemiripan jarak tetangga terdekat (*Euclidean Distance*)."
             )
             if st.button("Buka Model KNN ➡️", use_container_width=True, type="primary"):
-                pilih_menu("1. K-Nearest Neighbors (Iris)")
+                pilih_menu("KNN")
                 st.rerun()
 
     with col2:
@@ -151,7 +152,7 @@ if st.session_state.menu == "Beranda":
                 "Mengklasifikasikan spesies bunga Iris menggunakan pendekatan probabilitas Teorema Bayes dengan distribusi Gaussian."
             )
             if st.button("Buka Model Naive Bayes ➡️", use_container_width=True, type="primary"):
-                pilih_menu("2. Naive Bayes (Iris)")
+                pilih_menu("Naive Bayes")
                 st.rerun()
 
     with col3:
@@ -163,14 +164,87 @@ if st.session_state.menu == "Beranda":
                 "Memprediksi estimasi harga rumah (dalam juta rupiah) berdasarkan luas bangunan, kamar, usia, dan jarak ke pusat kota."
             )
             if st.button("Buka Model Linear Regression ➡️", use_container_width=True, type="primary"):
-                pilih_menu("3. Linear Regression (Harga Rumah)")
+                pilih_menu("Linear Regression")
                 st.rerun()
+
+    # Bagian Ringkasan About Us di Bawah Beranda
+    st.divider()
+    with st.container(border=True):
+        st.subheader("👥 About Us")
+        st.write(
+            "Aplikasi ini dikembangkan sebagai platform interaktif pembelajaran dan simulasi algoritma **Machine Learning** (Klasifikasi & Regresi) berbasis Python dan Streamlit."
+        )
+        c_about1, c_about2, c_about3 = st.columns(3)
+        with c_about1:
+            st.markdown("**👨‍💻 Anggota 1**")
+            st.caption("NIM: 2413020119 — M. Fahmi Dzul Fikar")
+        with c_about2:
+            st.markdown("**👩‍💻 Anggota 2**")
+            st.caption("NIM: 2413020xxx — Nama Anggota 2")
+        with c_about3:
+            st.markdown("**👨‍💻 Anggota 3**")
+            st.caption("NIM: 2413020xxx — Nama Anggota 3")
+
+        if st.button("Lihat Detail Tim & Proyek Selengkapnya ➡️"):
+            pilih_menu("About Us")
+            st.rerun()
+
+
+# ==========================================
+# HALAMAN ABOUT US (DETAIL)
+# ==========================================
+elif st.session_state.menu == "About Us":
+    st.button("⬅️ Kembali ke Beranda", on_click=pilih_menu, args=("Beranda",))
+    st.title("ℹ️ About Us — Tim Pengembang")
+    st.write(
+        "Kami adalah kelompok mahasiswa Program Studi **Teknik Informatika, Universitas Nusantara PGRI Kediri** yang berfokus pada pengembangan solusi berbasis data dan kecerdasan buatan."
+    )
+    st.divider()
+
+    st.subheader("Anggota Kelompok")
+    t1, t2, t3 = st.columns(3)
+    with t1:
+        with st.container(border=True):
+            st.markdown("### M. Fahmi Dzul Fikar")
+            st.markdown("**NIM:** 2413020119")
+            st.markdown("**Peran:** Machine Learning & Backend Integration")
+    with t2:
+        with st.container(border=True):
+            st.markdown("### Nama Anggota 2")
+            st.markdown("**NIM:** 2413020xxx")
+            st.markdown("**Peran:** Data Preprocessing & Exploratory Analysis")
+    with t3:
+        with st.container(border=True):
+            st.markdown("### Nama Anggota 3")
+            st.markdown("**NIM:** 2413020xxx")
+            st.markdown("**Peran:** UI/UX Streamlit & Evaluasi Model")
+
+    st.divider()
+    st.subheader("Teknologi & Dataset yang Digunakan")
+    col_tech1, col_tech2 = st.columns(2)
+    with col_tech1:
+        st.markdown(
+            """
+            **Stack Teknologi:**
+            * **Framework Web:** Streamlit
+            * **Machine Learning:** Scikit-Learn (`KNeighborsClassifier`, `GaussianNB`, `LinearRegression`)
+            * **Pengolahan Data & Visualisasi:** Pandas, NumPy, Matplotlib
+            """
+        )
+    with col_tech2:
+        st.markdown(
+            """
+            **Dataset Eksperimen:**
+            * **`Iris.csv`:** 150 sampel bunga Iris dengan 4 fitur morfologi kelopak & mahkota (`sepal_length`, `sepal_width`, `petal_length`, `petal_width`).
+            * **`HargaRumah.xlsx`:** 1.500 data properti perumahan dengan 5 variabel prediktor (`luas_m2`, `kamar`, `kamar_mandi`, `usia_rumah`, `jarak_kota_km`).
+            """
+        )
 
 
 # ==========================================
 # HALAMAN 1: K-NEAREST NEIGHBORS (IRIS)
 # ==========================================
-elif st.session_state.menu == "1. K-Nearest Neighbors (Iris)":
+elif st.session_state.menu == "KNN":
     st.button("⬅️ Kembali ke Beranda", on_click=pilih_menu, args=("Beranda",))
     st.title("🌸 Klasifikasi Bunga Iris — K-Nearest Neighbors (KNN)")
 
@@ -225,7 +299,7 @@ elif st.session_state.menu == "1. K-Nearest Neighbors (Iris)":
 # ==========================================
 # HALAMAN 2: GAUSSIAN NAIVE BAYES (IRIS)
 # ==========================================
-elif st.session_state.menu == "2. Naive Bayes (Iris)":
+elif st.session_state.menu == "Naive Bayes":
     st.button("⬅️ Kembali ke Beranda", on_click=pilih_menu, args=("Beranda",))
     st.title("🌸 Klasifikasi Bunga Iris — Gaussian Naive Bayes")
 
@@ -289,7 +363,7 @@ elif st.session_state.menu == "2. Naive Bayes (Iris)":
 # ==========================================
 # HALAMAN 3: LINEAR REGRESSION (HARGA RUMAH)
 # ==========================================
-elif st.session_state.menu == "3. Linear Regression (Harga Rumah)":
+elif st.session_state.menu == "Linear Regression":
     st.button("⬅️ Kembali ke Beranda", on_click=pilih_menu, args=("Beranda",))
     st.title("🏠 Prediksi Harga Rumah — Multiple Linear Regression")
 
