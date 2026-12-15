@@ -81,7 +81,7 @@ def train_lr():
     X = df.drop(columns=["harga_juta"])
     y = df["harga_juta"]
     X_train, X_test, y_train, y_test = train_test_split(
-        X, y, test_size=0.2, random_state=42
+        X, y, test_size=0.2, random_state=21
     )
     model = LinearRegression()
     model.fit(X_train, y_train)
@@ -179,7 +179,7 @@ elif st.session_state.page == "about":
 - **Algoritma Regresi:** Multiple Linear Regression untuk estimasi harga rumah.
 - **Dataset:**
   - *Iris Dataset* (`Iris.csv` — 150 sampel, rasio pembagian 80% data latih dan 20% data uji dengan `random_state=21`).
-  - *Dataset Harga Rumah* (`HargaRumah.xlsx` — 1.500 sampel, rasio pembagian 80% data latih dan 20% data uji dengan `random_state=0`).
+  - *Dataset Harga Rumah* (`HargaRumah.xlsx` — 1.500 sampel, rasio pembagian 80% data latih dan 20% data uji dengan `random_state=21`).
 - **Teknologi:** Python, Scikit-Learn, Pandas, NumPy, Matplotlib, dan Streamlit.
     """)
 
