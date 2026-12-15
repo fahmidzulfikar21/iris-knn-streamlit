@@ -18,7 +18,7 @@ from sklearn.metrics import (
 )
 
 # ==========================================
-# KONFIGURASI HALAMAN (SIDEBAR DIHILANGKAN)
+# KONFIGURASI HALAMAN
 # ==========================================
 st.set_page_config(
     page_title="Multi-Model Machine Learning App",
