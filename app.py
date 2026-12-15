@@ -27,29 +27,12 @@ st.set_page_config(
     initial_sidebar_state="collapsed",
 )
 
-# CSS untuk menyembunyikan sidebar & tombol kontrolnya sepenuhnya
-st.markdown(
-    """
-    <style>
-        [data-testid="collapsedControl"] {
-            display: none;
-        }
-        section[data-testid="stSidebar"] {
-            display: none;
-        }
-    </style>
-    """,
-    unsafe_allow_html=True,
-)
-
 # Inisialisasi state navigasi halaman
 if "page" not in st.session_state:
     st.session_state.page = "beranda"
 
-
 def pindah_halaman(nama_halaman):
     st.session_state.page = nama_halaman
-
 
 # ==========================================
 # FUNGSI LOAD DATA & TRAINING MODEL (CACHED)
@@ -58,11 +41,9 @@ def pindah_halaman(nama_halaman):
 def load_iris():
     return pd.read_csv("Iris.csv")
 
-
 @st.cache_data
 def load_harga_rumah():
     return pd.read_excel("HargaRumah.xlsx")
-
 
 @st.cache_resource
 def train_knn(k=5):
@@ -81,7 +62,6 @@ def train_knn(k=5):
     y_pred = model.predict(X_test_scaled)
     return model, scaler, X_train, X_test, y_train, y_test, y_pred
 
-
 @st.cache_resource
 def train_nb():
     df = load_iris()
@@ -94,7 +74,6 @@ def train_nb():
     model.fit(X_train, y_train)
     y_pred = model.predict(X_test)
     return model, X_train, X_test, y_train, y_test, y_pred
-
 
 @st.cache_resource
 def train_lr():
@@ -109,7 +88,6 @@ def train_lr():
     y_pred = model.predict(X_test)
     return model, X_train, X_test, y_train, y_test, y_pred
 
-
 # ==========================================
 # HEADER NAVIGASI ATAS (TOP NAVBAR)
 # ==========================================
@@ -122,7 +100,6 @@ with nav_cols[2]:
     if st.button("ℹ️ About Us", use_container_width=True):
         pindah_halaman("about")
         st.rerun()
-
 
 # ==========================================
 # HALAMAN 0: BERANDA (3 PILIHAN MENU UTAMA)
@@ -183,7 +160,6 @@ if st.session_state.page == "beranda":
             pindah_halaman("about")
             st.rerun()
 
-
 # ==========================================
 # HALAMAN ABOUT US
 # ==========================================
@@ -215,7 +191,6 @@ elif st.session_state.page == "about":
 
     *Program Studi Teknik Informatika — Universitas Nusantara PGRI Kediri*
     """)
-
 
 # ==========================================
 # HALAMAN 1: K-NEAREST NEIGHBORS (IRIS)
@@ -271,7 +246,6 @@ elif st.session_state.page == "knn":
         st.dataframe(df_iris.head(10), use_container_width=True)
         st.write("**Statistik Deskriptif:**")
         st.dataframe(df_iris.describe(), use_container_width=True)
-
 
 # ==========================================
 # HALAMAN 2: GAUSSIAN NAIVE BAYES (IRIS)
@@ -335,7 +309,6 @@ elif st.session_state.page == "nb":
         st.dataframe(df_iris.head(10), use_container_width=True)
         st.write("**Distribusi Kelas:**")
         st.bar_chart(df_iris["class"].value_counts())
-
 
 # ==========================================
 # HALAMAN 3: LINEAR REGRESSION (HARGA RUMAH)
